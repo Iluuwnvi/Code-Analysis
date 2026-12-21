@@ -47,6 +47,6 @@
                          level="WARNING"
                          implementationClass="io.github.iluuwnvi.code_analysis.FileEndWithNewLineInspection">
         </localInspection>
-        
+
     </extensions>
 </idea-plugin>
