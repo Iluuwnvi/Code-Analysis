@@ -17,7 +17,7 @@
         <localInspection language="JAVA"
                          shortName="EmptyCatch"
                          displayName="Empty catch block"
-                         groupName="My analyzer"
+                         groupName="My analyser"
                          enabledByDefault="true"
                          level="WARNING"
                          implementationClass="io.github.iluuwnvi.code_analysis.EmptyCatchInspection"/>
@@ -25,9 +25,19 @@
         <localInspection language="JAVA"
                          shortName="LineLength"
                          displayName="Line length"
-                         groupName="My analyzer"
+                         groupName="My analyser"
                          enabledByDefault="true"
                          level="WARNING"
                          implementationClass="io.github.iluuwnvi.code_analysis.LineLengthInspection"/>
+
+        <localInspection language="JAVA"
+                         shortName="TrailingWhitespace"
+                         displayName="Trailing whitespace"
+                         groupName="My analyser"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="io.github.iluuwnvi.code_analysis.TrailingWhitespacesInspection">
+        </localInspection>
+
     </extensions>
 </idea-plugin>
