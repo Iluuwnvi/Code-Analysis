@@ -48,5 +48,14 @@
                          implementationClass="io.github.iluuwnvi.code_analysis.FileEndWithNewLineInspection">
         </localInspection>
 
+        <localInspection language="JAVA"
+                         shortName="MultipleBlankLines"
+                         displayName="Multiple blank lines in a row"
+                         groupName="My analyser"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="io.github.iluuwnvi.code_analysis.MultipleBlankLines">
+        </localInspection>
+
     </extensions>
 </idea-plugin>
