@@ -39,5 +39,14 @@
                          implementationClass="io.github.iluuwnvi.code_analysis.TrailingWhitespacesInspection">
         </localInspection>
 
+        <localInspection language="JAVA"
+                         shortName="NoNewLineAtTheEndOfFile"
+                         displayName="No new line at the end of the file"
+                         groupName="My analyser"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="io.github.iluuwnvi.code_analysis.FileEndWithNewLineInspection">
+        </localInspection>
+        
     </extensions>
 </idea-plugin>
