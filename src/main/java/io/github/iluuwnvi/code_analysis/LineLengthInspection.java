@@ -19,9 +19,11 @@ public class LineLengthInspection extends AbstractBaseJavaLocalInspectionTool {
             // Called once for the whole file, not for individual statements.
             @Override
             public void visitFile(@NotNull PsiFile file) {
+                //Returns the file
                 String text = file.getText();
                 int lineStart = 0;
 
+                //Iterate over the file
                 while (lineStart <= text.length()) {
                     int lineEnd = text.indexOf('\n', lineStart);
                     if (lineEnd == -1) {
@@ -37,7 +39,7 @@ public class LineLengthInspection extends AbstractBaseJavaLocalInspectionTool {
                         );
                     }
 
-                    lineStart = lineEnd + 1; // move to the start of the next line
+                    lineStart = lineEnd + 1;
                 }
             }
         };
