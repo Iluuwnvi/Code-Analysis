@@ -17,14 +17,14 @@ public class EmptyCatchInspection extends AbstractBaseJavaLocalInspectionTool {
         // The IDE asks for a visitor, then shows it every element in the file.
         return new EmptyCatchVisitor(holder);
     }
-    
+
     // The visitor lives in its own class instead of being written inline.
     private static class EmptyCatchVisitor extends JavaElementVisitor {
 
         //Points to a ProblemsHolder instance to log problems with .registerProblem
         private final ProblemsHolder holder;
 
-        //Initialises the holder
+        //Constructor to initialise the holder
         EmptyCatchVisitor(ProblemsHolder holder) {
             this.holder = holder;
         }
@@ -33,6 +33,7 @@ public class EmptyCatchInspection extends AbstractBaseJavaLocalInspectionTool {
         @Override
         public void visitCatchSection(@NotNull PsiCatchSection catchSection) {
             PsiCodeBlock body = catchSection.getCatchBlock();
+            System.out.println(body);
 
             if (isEmpty(body)) {
                 // Tell the IDE to underline the catch clause with a message.
