@@ -21,5 +21,13 @@
                          enabledByDefault="true"
                          level="WARNING"
                          implementationClass="io.github.iluuwnvi.code_analysis.EmptyCatchInspection"/>
+
+        <localInspection language="JAVA"
+                         shortName="LineLength"
+                         displayName="Line length"
+                         groupName="My analyzer"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="io.github.iluuwnvi.code_analysis.LineLengthInspection"/>
     </extensions>
 </idea-plugin>
