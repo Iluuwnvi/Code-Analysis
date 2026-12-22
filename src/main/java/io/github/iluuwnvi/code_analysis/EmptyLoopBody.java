@@ -11,9 +11,9 @@ public class EmptyLoopBody extends AbstractBaseJavaLocalInspectionTool {
 
     /**
      * Called by the inspection engine when analyzing a file; returns the visitor that checks each element.
-     * The visitor walks over the PSI nodes
-     * @param holder A ProblemHolder used to report problems to user
-     * @param isOnTheFly A parameter that determines if the check executes at runtime or live
+     * The visitor walks over the PSI nodes.
+     * @param holder A ProblemHolder used to report problems to user.
+     * @param isOnTheFly A parameter that determines if the check executes at runtime or live.
      * @return A new instance of the EmptyMethodBodyVisitor with a holder.
      */
     @Override
@@ -30,7 +30,7 @@ public class EmptyLoopBody extends AbstractBaseJavaLocalInspectionTool {
         private final ProblemsHolder holder;
 
         /**
-         * Constructor for the holder
+         * Constructor for the holder.
          * @param holder Type: ProblemHolder, it stores and outputs any problems we encounter
          */
         public EmptyLoopBodyVisitor(@NotNull ProblemsHolder holder) {
@@ -38,19 +38,37 @@ public class EmptyLoopBody extends AbstractBaseJavaLocalInspectionTool {
         }
 
         /**
-         * Function to check if a method has an empty body
+         * Function to check if a for method has an empty body.
          * @param forStatement The current for statement we are looking at.
          */
         @Override
         public void visitForStatement(@NotNull PsiForStatement forStatement) {
             PsiStatement body = forStatement.getBody();
-            char[] bodyCharArray = null;
+            char[] bodyCharArray;
             if (body != null) {
                 bodyCharArray = body.textToCharArray();
 
                 if (isArrayEmpty(bodyCharArray)) {
                     // Tell the IDE to underline the catch clause with a message.
                     holder.registerProblem(forStatement, "For statement has an empty body");
+                }
+            }
+        }
+
+        /**
+         * Function to check if a while statement has an empty body.
+         * @param whileStatement The current while statement we are looking at.
+         */
+        @Override
+        public void visitWhileStatement(@NotNull PsiWhileStatement whileStatement) {
+            PsiStatement body = whileStatement.getBody();
+            char[] bodyCharArray;
+            if (body != null) {
+                bodyCharArray = body.textToCharArray();
+
+                if (isArrayEmpty(bodyCharArray)) {
+                    // Tell the IDE to underline the catch clause with a message.
+                        holder.registerProblem(whileStatement, "While statement has an empty body");
                 }
             }
         }
