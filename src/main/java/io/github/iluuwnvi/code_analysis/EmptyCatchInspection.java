@@ -33,7 +33,6 @@ public class EmptyCatchInspection extends AbstractBaseJavaLocalInspectionTool {
         @Override
         public void visitCatchSection(@NotNull PsiCatchSection catchSection) {
             PsiCodeBlock body = catchSection.getCatchBlock();
-            System.out.println(body);
 
             if (isEmpty(body)) {
                 // Tell the IDE to underline the catch clause with a message.

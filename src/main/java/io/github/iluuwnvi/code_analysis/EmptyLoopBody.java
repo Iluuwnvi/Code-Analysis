@@ -79,13 +79,11 @@ public class EmptyLoopBody extends AbstractBaseJavaLocalInspectionTool {
          * @return Boolean.
          */
         private boolean isArrayEmpty(char[] chars) {
-            System.out.println(Arrays.toString(chars));
             for (char aChar : chars) {
                 if (!(Character.toString(aChar).equals(" "))
                         && !(Character.toString(aChar).equals("{"))
                         && !(Character.toString(aChar).equals("}"))
                         && !(Character.toString(aChar).equals("\n"))) {
-                    System.out.println("The found char is " + aChar);
                     return false;
                 }
             }
