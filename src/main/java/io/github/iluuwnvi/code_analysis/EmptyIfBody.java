@@ -44,22 +44,25 @@ public class EmptyIfBody extends AbstractBaseJavaLocalInspectionTool {
          */
         @Override
         public void visitIfStatement(@NotNull PsiIfStatement ifStatement) {
-            String body = ifStatement.getText();
-            System.out.println("If statment:" + body);
+            String text = ifStatement.getText();
+            System.out.println("If statment:" + text);
 
-            // Defining an array of characters to store the body of the if statement in.
-            // The size of the array is the length of the body with  the index of the first { + 2 subtracted
-            // This is because the body also contains the condition. We only care if the body is blank
-            // not including the condition. As a result we start from the index of the first { as
-            // everything after that is the main body of the if statement. We also do not want the last } though as
-            // that closes the statement. And so we subtract the index of the { with two added (the other brackets
-            // we don't want to store). We are left with an array with the size of the number of characters between
+            // Defining an array of characters to store the body of the if statement.
+            // The size of the array is the length of the text variable with the index of the first { + 2
+            // subtracted from it this is because the text also contains the condition.
+            // We only want to check if the body of the if statement is blank. As a result we
+            // start from the index of the first { as everything after that is
+            // the main body of the if statement. We also do not want the last } as
+            // that closes the statement. Therefor we subtract the index of the { + 2 - We don't
+            // need to store the opening and closing brackets.
+            // We are left with an array the size of the number of characters between
             // the opening and closing brackets in the if statement.
-            char[] charArray = new char[body.length() - (body.indexOf("{") + 2)];
+            char[] charArray = new char[text.length() - (text.indexOf("{") + 2)];
 
             // Only do a check if a complete if statement exists
-            if (body.contains("{") && body.contains("}")) {
-                body.getChars(body.indexOf("{") + 1, body.lastIndexOf("}"), charArray, 0);
+            if (text.contains("{") && text.contains("}")) {
+                // We add 1 as we want to take the characters from the position after the first {
+                text.getChars(text.indexOf("{") + 1, text.lastIndexOf("}"), charArray, 0);
                 System.out.println("Char array: " + Arrays.toString(charArray));
 
                 if (isEmpty(charArray)) {
