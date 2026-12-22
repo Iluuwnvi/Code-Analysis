@@ -75,5 +75,14 @@
                          implementationClass="io.github.iluuwnvi.code_analysis.EmptyLoopBody">
         </localInspection>
 
+        <localInspection language="JAVA"
+                         shortName="EmptyIfBody"
+                         displayName="Empty if body"
+                         groupName="My analyser"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="io.github.iluuwnvi.code_analysis.EmptyIfBody">
+        </localInspection>
+
     </extensions>
 </idea-plugin>
