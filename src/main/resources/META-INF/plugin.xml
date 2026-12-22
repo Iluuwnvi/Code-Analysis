@@ -66,5 +66,14 @@
                          implementationClass="io.github.iluuwnvi.code_analysis.EmptyMethodBody">
         </localInspection>
 
+        <localInspection language="JAVA"
+                         shortName="EmptyLoopBody"
+                         displayName="Empty loop body"
+                         groupName="My analyser"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="io.github.iluuwnvi.code_analysis.EmptyLoopBody">
+        </localInspection>
+
     </extensions>
 </idea-plugin>
