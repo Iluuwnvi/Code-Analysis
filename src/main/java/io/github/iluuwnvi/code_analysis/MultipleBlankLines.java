@@ -56,20 +56,6 @@ public class MultipleBlankLines extends AbstractBaseJavaLocalInspectionTool {
                 return true;
             }
 
-//            // Works out the start and end index positions of a line in the overall file.
-//            public int[] calculateIndexOfLine(String fileText, int line) {
-//                int fileIndexStart = 0;
-//                int lineEnd = 0;
-//                for (int i = 0; i <= line; i++) {
-//                    lineEnd = fileText.indexOf('\n', fileIndexStart);
-//                    if (lineEnd == -1) {
-//                        lineEnd = fileText.length(); // last line has no newline
-//                    }
-//                    fileIndexStart = lineEnd + 1;
-//                }
-//                int[] startAndEnd = {fileIndexStart, lineEnd};
-//                return (startAndEnd);
-//            }
         };
 
     }
