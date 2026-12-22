@@ -45,7 +45,6 @@ public class EmptyIfBody extends AbstractBaseJavaLocalInspectionTool {
         @Override
         public void visitIfStatement(@NotNull PsiIfStatement ifStatement) {
             String text = ifStatement.getText();
-            System.out.println("If statment:" + text);
 
             // Defining an array of characters to store the body of the if statement.
             // The size of the array is the length of the text variable with the index of the first { + 2
@@ -63,7 +62,6 @@ public class EmptyIfBody extends AbstractBaseJavaLocalInspectionTool {
             if (text.contains("{") && text.contains("}")) {
                 // We add 1 as we want to take the characters from the position after the first {
                 text.getChars(text.indexOf("{") + 1, text.lastIndexOf("}"), charArray, 0);
-                System.out.println("Char array: " + Arrays.toString(charArray));
 
                 if (isEmpty(charArray)) {
                     holder.registerProblem(ifStatement, "Statement has an empty body");
