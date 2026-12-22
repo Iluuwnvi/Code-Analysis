@@ -6,8 +6,14 @@ import com.intellij.psi.*;
 import org.jetbrains.annotations.NotNull;
 
 public class EmptyMethodBody extends AbstractBaseJavaLocalInspectionTool {
-    // Called by the inspection engine when analyzing a file; returns the visitor that checks each element.
-    // The visitor walks over the PSI nodes
+
+    /**
+     * Called by the inspection engine when analyzing a file; returns the visitor that checks each element.
+     * The visitor walks over the PSI nodes
+     * @param holder A ProblemHolder used to report problems to user
+     * @param isOnTheFly A parameter that determines if the check executes at runtime or live
+     * @return A new instance of the EmptyMethodBodyVisitor with a holder.
+     */
     @Override
     public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
         // The IDE asks for a visitor, then shows it every element in the file.
