@@ -57,5 +57,14 @@
                          implementationClass="io.github.iluuwnvi.code_analysis.MultipleBlankLines">
         </localInspection>
 
+        <localInspection language="JAVA"
+                         shortName="EmptyMethodBody"
+                         displayName="Empty method body"
+                         groupName="My analyser"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="io.github.iluuwnvi.code_analysis.EmptyMethodBody">
+        </localInspection>
+
     </extensions>
 </idea-plugin>
