@@ -44,15 +44,14 @@ public class EmptyLoopBody extends AbstractBaseJavaLocalInspectionTool {
         @Override
         public void visitForStatement(@NotNull PsiForStatement forStatement) {
             PsiStatement body = forStatement.getBody();
-            try {
-                char[] bodyCharArray = body.textToCharArray();
+            char[] bodyCharArray = null;
+            if (body != null) {
+                bodyCharArray = body.textToCharArray();
 
                 if (isArrayEmpty(bodyCharArray)) {
                     // Tell the IDE to underline the catch clause with a message.
                     holder.registerProblem(forStatement, "For statement has an empty body");
                 }
-            } catch (NullPointerException ignored) { //Is this the best coding practise?
-                //Safe to skip as it means that the for loop hasn't been written yet. 
             }
         }
 
