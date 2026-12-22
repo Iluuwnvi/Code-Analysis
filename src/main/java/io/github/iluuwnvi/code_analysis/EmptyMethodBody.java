@@ -11,17 +11,29 @@ public class EmptyMethodBody extends AbstractBaseJavaLocalInspectionTool {
     @Override
     public @NotNull PsiElementVisitor buildVisitor(@NotNull ProblemsHolder holder, boolean isOnTheFly) {
         // The IDE asks for a visitor, then shows it every element in the file.
-        return new EmptyCatchVisitor(holder);
+        return new EmptyMethodBodyVisitor(holder);
     }
 
-    private static class EmptyCatchVisitor extends JavaElementVisitor {
+    /**
+     * This class is responsible for finding methods that contain empty bodies.
+     */
+    private static class EmptyMethodBodyVisitor extends JavaElementVisitor {
 
+        // Defining a holder
         private final ProblemsHolder holder;
 
-        private EmptyCatchVisitor(ProblemsHolder holder) {
+        /**
+         * Constructor for the holder
+         * @param holder Type: ProblemHolder, it stores and outputs any problems we encounter
+         */
+        private EmptyMethodBodyVisitor(ProblemsHolder holder) {
             this.holder = holder;
         }
 
+        /**
+         * Function to check if a method has an empty body
+         * @param method The current method we are looking at.
+         */
         @Override
         public void visitMethod(@NotNull PsiMethod method) {
             PsiCodeBlock body = method.getBody();
@@ -32,6 +44,11 @@ public class EmptyMethodBody extends AbstractBaseJavaLocalInspectionTool {
             }
         }
 
+        /**
+         * Function to check if the body of a method is empty.
+         * @param body The body of the method we are checking.
+         * @return Boolean.
+         */
         private boolean isEmpty(PsiCodeBlock body) {
             if (body == null) {
                 return true;
