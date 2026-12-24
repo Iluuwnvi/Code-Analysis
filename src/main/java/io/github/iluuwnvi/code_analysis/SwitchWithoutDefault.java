@@ -2,10 +2,7 @@ package io.github.iluuwnvi.code_analysis;
 
 import com.intellij.codeInspection.AbstractBaseJavaLocalInspectionTool;
 import com.intellij.codeInspection.ProblemsHolder;
-import com.intellij.psi.JavaElementVisitor;
-import com.intellij.psi.PsiElementVisitor;
-import com.intellij.psi.PsiMethod;
-import com.intellij.psi.PsiSwitchStatement;
+import com.intellij.psi.*;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
@@ -41,14 +38,33 @@ public class SwitchWithoutDefault extends AbstractBaseJavaLocalInspectionTool {
             this.holder = holder;
         }
 
+        /**
+         * Method to check if a switch statement contains a base or not.
+         * @param switchStatement the statement we are currently looking at.
+         */
         @Override
         public void visitSwitchStatement(@NotNull PsiSwitchStatement switchStatement) {
-            String switchStatementText = switchStatement.getNode().getText();
-            if (!switchStatementText.contains("default")) {
-                holder.registerProblem(switchStatement, "Does not contain a default statement");
+            // Getting the body
+            PsiCodeBlock body = switchStatement.getBody();
+            boolean foundDefault = false;
+
+            if (body != null) {
+                // Iterating over each child in the body
+                for (PsiStatement child : body.getStatements()) {
+
+                    //If the child is a switch statement base then cast it to that and check if it is a default
+                    if (child instanceof PsiSwitchLabelStatementBase) {
+                        PsiSwitchLabelStatementBase labelStatementBase = (PsiSwitchLabelStatementBase)child;
+
+                        if (labelStatementBase.isDefaultCase()) {
+                            foundDefault = true;
+                        }
+                    }
+                }
+                if (!foundDefault) {
+                    holder.registerProblem(switchStatement.getFirstChild(), "Statement does not contain a default case");
+                }
             }
-
-
         }
     }
 }
