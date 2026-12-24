@@ -102,5 +102,15 @@
                          implementationClass="io.github.iluuwnvi.code_analysis.MethodTooLong">
         </localInspection>
 
+        <localInspection language="JAVA"
+                         shortName="WildcardImportStatements"
+                         displayName="Wildcard import statements"
+                         groupName="My analyser"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="io.github.iluuwnvi.code_analysis.WildcardImportStatements" >
+        </localInspection>
+
+
     </extensions>
 </idea-plugin>
