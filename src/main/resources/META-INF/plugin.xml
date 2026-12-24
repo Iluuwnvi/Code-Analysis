@@ -120,6 +120,14 @@
                          implementationClass="io.github.iluuwnvi.code_analysis.SwitchWithoutDefault" >
         </localInspection>
 
+        <localInspection language="JAVA"
+                         shortName="ClassNameNotInPascalCase"
+                         displayName="Class name not in pascal case"
+                         groupName="My analyser"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="io.github.iluuwnvi.code_analysis.ClassNameNotInPascalCase" >
+        </localInspection>
 
     </extensions>
 </idea-plugin>
