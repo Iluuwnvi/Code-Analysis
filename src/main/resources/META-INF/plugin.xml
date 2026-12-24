@@ -111,6 +111,15 @@
                          implementationClass="io.github.iluuwnvi.code_analysis.WildcardImportStatements" >
         </localInspection>
 
+        <localInspection language="JAVA"
+                         shortName="SwitchWithoutDefault"
+                         displayName="Switch without default"
+                         groupName="My analyser"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="io.github.iluuwnvi.code_analysis.SwitchWithoutDefault" >
+        </localInspection>
+
 
     </extensions>
 </idea-plugin>
