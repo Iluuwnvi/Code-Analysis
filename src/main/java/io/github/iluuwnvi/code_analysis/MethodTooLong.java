@@ -31,7 +31,7 @@ public class MethodTooLong extends AbstractBaseJavaLocalInspectionTool {
 
         // Defining a holder
         private final ProblemsHolder holder;
-        private int maxMethodLength = 14;
+        private int maxMethodLength = 140;
 
         /**
          * Constructor for the holder
@@ -49,13 +49,10 @@ public class MethodTooLong extends AbstractBaseJavaLocalInspectionTool {
         public void visitMethod(@NotNull PsiMethod method) {
             PsiCodeBlock body = method.getBody();
             if (body != null) {
-                System.out.println("body found");
                 String[] splitBody = body.getText().split("\n");
                 if (splitBody.length > maxMethodLength) {
-                    System.out.println("error body found");
                     int startOfError = findIndexOfErrorStart(body);
                     TextRange blankLines = new TextRange(startOfError, body.getTextLength());
-                    System.out.println(blankLines);
                     holder.registerProblem(method, blankLines, "Method should not exceed " + maxMethodLength + " lines");
                 }
             }
